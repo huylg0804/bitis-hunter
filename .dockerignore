@@ -1,0 +1,8 @@
+node_modules
+npm-debug.log
+Dockerfile
+docker-compose.yml
+.env
+.env.example
+*.log
+bitis-hunter-firebase-adminsdk-fbsvc-31867f1288.json

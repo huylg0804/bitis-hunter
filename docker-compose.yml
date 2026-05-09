@@ -1,0 +1,26 @@
+version: "3.9"
+services:
+  backend:
+    build: .
+    env_file:
+      - .env
+    environment:
+      - MQTT_BROKER_URL
+      - MQTT_TOPIC
+      - DISABLE_MQTT
+      - PORT
+      - FIREBASE_SERVICE_ACCOUNT_PATH
+      - FIREBASE_DATABASE_URL
+      - TELEGRAM_BOT_TOKEN
+      - TELEGRAM_CHAT_ID
+      - TWILIO_ACCOUNT_SID
+      - TWILIO_AUTH_TOKEN
+      - TWILIO_FROM_NUMBER
+      - TWILIO_TARGET_NUMBER
+      - ALERT_THROTTLE_SECONDS
+      - API_AUTH_TOKEN
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - ./bitis-hunter-firebase-adminsdk-fbsvc-31867f1288.json:/usr/src/app/bitis-hunter-firebase-adminsdk-fbsvc-31867f1288.json:ro
+    restart: unless-stopped
